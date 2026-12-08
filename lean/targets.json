@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-210000-E8F9-KimberlingMosesTable6BoundaryDeviations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "With the offset fixed by the formula printed before Table 6,\n$$\nc=2-u-v+k-vk,\n$$\nconsider the complementary equation\n$$\na_n=u b_n+v b_{n+k}+c \\qquad(n\\ge 0), \\qquad b_0=1.\n$$\nFor each admissible triple $(u,v,k)$ and each solution $(a,b)$, is the signed deviation\n$$\nd_n=a_n-(u+v+1)n\n$$\nunbounded both below and above? Equivalently, for each pair of integers $L,U$, must there be indices $m,n\\ge 0$ with $d_m<L$ and $d_n>U$?",
+          "title": "Kimberling–Moses unbounded deviations at the Table 6 offset",
+          "value": "For each fixed choice of the coefficients and shift, the question asks whether the complementary recurrence can produce deviations of arbitrarily large size in each sign from its predicted linear growth."
+        },
+        "zh": {
+          "statement": "将偏移量固定为表 6 前印出的公式\n$$\nc=2-u-v+k-vk,\n$$\n考虑互补方程\n$$\na_n=u b_n+v b_{n+k}+c \\qquad(n\\ge 0), \\qquad b_0=1.\n$$\n对每组满足条件的 $(u,v,k)$ 及其每个解 $(a,b)$，有符号偏差\n$$\nd_n=a_n-(u+v+1)n\n$$\n是否既无下界也无上界？等价地，对任意整数 $L,U$，是否存在下标 $m,n\\ge 0$ 使得 $d_m<L$ 且 $d_n>U$？",
+          "title": "Kimberling–Moses 表 6 偏移下的双向无界偏差",
+          "value": "对每组固定的系数和下标偏移，本题考察互补递推生成的数列相对于预测的线性增长，能否在正、负两个方向产生任意大的偏差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling",
+          "Peter J. C. Moses"
+        ],
+        "locator": "Journal of Integer Sequences 24 (2021), Article 21.3.3, §6, printed p. 17, Table 6 and the sentence immediately after it. The recurrence and ordered parameter range are given on p. 15.",
+        "path": "README.md",
+        "prior_credit": "Kimberling and Moses reported finite extrema and proposed two-sided unboundedness after Table 6. TrureTuring later refuted Conjecture 20 on the related uniqueness threshold. A proof or refutation of the two-sided unboundedness prediction was not located in the sources checked.",
+        "revision": "56beb948558fc7a883196ce353f4bd758afedc52",
+        "sha256": "e208708df5e00978b4e90a3a40c5d756b17a242cccb136fc3f71d40bbc72a267"
+      },
+      "state": "preparing",
+      "target_digest": "f9c0474788071178e47a3b06e83711747f1cbabeab07a15f44f2619e11bfc010"
+    }
+  }
 }
