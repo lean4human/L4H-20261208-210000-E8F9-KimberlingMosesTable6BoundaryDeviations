@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Their ranges are disjoint and have union $\\{1,2,\\ldots\\}$.",
+      "id": "complementarity",
+      "lean_fragment": "  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → (∃ i, a i = x) ∨ (∃ j, b j = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_n=u b_n+v b_{n+k}+c \\qquad(n\\ge 0), \\qquad b_0=1.",
+      "id": "equation",
+      "lean_fragment": "  first_b : b 0 = 1\n  equation : ∀ n, (a n : Int) = u * (b n : Int) + v * (b (n + k) : Int) + c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c=2-u-v+k-vk,",
+      "id": "printed-offset",
+      "lean_fragment": "def kimberlingMosesTableOffset (u v : Int) (k : Nat) : Int :=\n  2 - u - v + (k : Int) - v * (k : Int)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients $u,v$ are integers with $1\\le u\\le v$.",
+      "id": "ordered-domain",
+      "lean_fragment": "  ∀ (u v : Int) (k : Nat), 1 ≤ u → u ≤ v → 1 ≤ k → kimberlingMosesTableOffset u v k ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_n=a_n-(u+v+1)n",
+      "id": "deviation",
+      "lean_fragment": "def kimberlingMosesDeviation (u v : Int) (a : Nat → Nat) (n : Nat) : Int :=\n  (a n : Int) - (u + v + 1) * (n : Int)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each pair of integers $L,U$, must there be indices $m,n\\ge 0$ with $d_m<L$ and $d_n>U$?",
+      "id": "both-directions",
+      "lean_fragment": "      (∀ L : Int, ∃ n : Nat, kimberlingMosesDeviation u v a n < L) ∧\n      (∀ U : Int, ∃ n : Nat, U < kimberlingMosesDeviation u v a n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-56beb948558fc7a883196ce353f4bd758afedc52",
+  "reading": {
+    "en": {
+      "contribution": "The target states the two strict integer bound crossings for every solution at the printed nonzero offset, within the ordered domain of equation (17).",
+      "credit": "Clark Kimberling and Peter J. C. Moses proposed the unboundedness in their 2021 paper. TrureTuring subsequently formalized a refutation of the adjacent uniqueness-threshold conjecture.",
+      "motivation": "Table 6 records finite extrema around the predicted linear growth. The ensuing conjectural sentence asks whether the extrema keep moving in both directions as the index grows.",
+      "statement": "With the offset fixed by the formula printed before Table 6,\n$$\nc=2-u-v+k-vk,\n$$\nconsider the complementary equation\n$$\na_n=u b_n+v b_{n+k}+c \\qquad(n\\ge 0), \\qquad b_0=1.\n$$\nFor each admissible triple $(u,v,k)$ and each solution $(a,b)$, is the signed deviation\n$$\nd_n=a_n-(u+v+1)n\n$$\nunbounded both below and above? Equivalently, for each pair of integers $L,U$, must there be indices $m,n\\ge 0$ with $d_m<L$ and $d_n>U$?",
+      "title": "Kimberling–Moses unbounded deviations at the Table 6 offset"
+    },
+    "zh": {
+      "contribution": "冻结目标沿用式（17）的有序参数域，对所印非零偏移下的每个互补解写出两向严格越界的量词。",
+      "credit": "Clark Kimberling 与 Peter J. C. Moses 在 2021 年论文中提出该推测。TrureTuring 随后形式化否证了相邻的唯一性门槛猜想。",
+      "motivation": "表 6 记录了相对于预测线性增长的有限样本极值。作者据此推测下标增大时，偏差向下和向上都可任意越过给定界。",
+      "statement": "将偏移量固定为表 6 前印出的公式\n$$\nc=2-u-v+k-vk,\n$$\n考虑互补方程\n$$\na_n=u b_n+v b_{n+k}+c \\qquad(n\\ge 0), \\qquad b_0=1.\n$$\n对每组满足条件的 $(u,v,k)$ 及其每个解 $(a,b)$，有符号偏差\n$$\nd_n=a_n-(u+v+1)n\n$$\n是否既无下界也无上界？等价地，对任意整数 $L,U$，是否存在下标 $m,n\\ge 0$ 使得 $d_m<L$ 且 $d_n>U$？",
+      "title": "Kimberling–Moses 表 6 偏移下的双向无界偏差"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-210000-E8F9-KimberlingMosesTable6BoundaryDeviations",
+  "review_scope": {
+    "boundary_cases": "The formula gives c=0 exactly at u=v=1 in the ordered domain. Table 5 treats that case separately. Both equal nonunit coefficients and k=1 are included.",
+    "correspondence": {
+      "conclusion": "For each fixed triple and its solution, the deviations cross every integer lower bound downwards and every integer upper bound upwards.",
+      "correspondence": "The bilingual submission and frozen Lean agree on the domain, fixed offset, recurrence, indexing, sign, and both strict bound crossings.",
+      "definitions": "The structure encodes the strictly increasing positive complementary solutions of §1 and (17). The two definitions encode the printed offset and signed deviations.",
+      "hypotheses": "Integer coefficients with 1≤u≤v, a positive index shift k, the printed nonzero offset, a partition of the positive integers, b_0=1, and the recurrence at every index.",
+      "reviewer": "site-review-pJpHMMSK45EARQjCf6stlhgtmTY1J90eQ936kCp1zm0",
+      "scope": "The target formalizes the fixed-parameter extrapolation in the ordered domain declared for (17). The Table 5 discussion tracks extrema as the upper index grows at fixed parameters. Table 6 also contains (2,1,1) and (2,1,3), outside that declared domain. A reading confined to the ten displayed triples would include both reversed rows and cover just eight ordered cases. The source does not explicitly quantify its final sentence, and the frozen assumptions make the adopted reading explicit.",
+      "source_statement": "Kimberling and Moses, Journal of Integer Sequences 24 (2021), Article 21.3.3, §6, p. 17, the formula before Table 6 and the unboundedness prediction just after it."
+    },
+    "dependencies": "The frozen proposition imports Mathlib.Data.Int.Basic. The independently checked fixed TrureTuring results concern uniqueness or a multiplicative-subscript recurrence. The ten finite runs reproduce Table 6.",
+    "domains": "The shift and zero-based indices are in Nat. The two coefficients, offset, deviations and bounds are interpreted in Int. The sequence values are strictly positive naturals.",
+    "nonvacuity": "At the printed offset, a_n−b_(n+k) = 1+u(b_n−1)+(v−1)(b_(n+k)−(k+1)) ≥ 1. Start with b_0,…,b_k = 1,…,k+1. Compute each a_n by the equation and append the least integer above b_(n+k) outside the computed a-prefix as b_(n+k+1). Each a_n lies beyond the known b-prefix and increases because the coefficients are positive. Every positive integer skipped by b was already placed in a. The infinite sequences give a complementary solution for each admissible triple.",
+    "preparer": "site-publication-56beb948558fc7a883196ce353f4bd758afedc52",
+    "reviewer": "site-review-pJpHMMSK45EARQjCf6stlhgtmTY1J90eQ936kCp1zm0",
+    "source_sha256": "e208708df5e00978b4e90a3a40c5d756b17a242cccb136fc3f71d40bbc72a267",
+    "target_digest": "f9c0474788071178e47a3b06e83711747f1cbabeab07a15f44f2619e11bfc010"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling",
+      "Peter J. C. Moses"
+    ],
+    "locator": "Journal of Integer Sequences 24 (2021), Article 21.3.3, §6, printed p. 17, Table 6 and the sentence immediately after it. The recurrence and ordered parameter range are given on p. 15.",
+    "path": "README.md",
+    "prior_credit": "Kimberling and Moses reported finite extrema and proposed two-sided unboundedness after Table 6. TrureTuring later refuted Conjecture 20 on the related uniqueness threshold. A proof or refutation of the two-sided unboundedness prediction was not located in the sources checked.",
+    "revision": "56beb948558fc7a883196ce353f4bd758afedc52",
+    "sha256": "e208708df5e00978b4e90a3a40c5d756b17a242cccb136fc3f71d40bbc72a267"
+  },
+  "source_digest": "e208708df5e00978b4e90a3a40c5d756b17a242cccb136fc3f71d40bbc72a267",
+  "sources": {
+    "README.md": {
+      "sha256": "e208708df5e00978b4e90a3a40c5d756b17a242cccb136fc3f71d40bbc72a267"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Int.Basic\n\n/-- A solution of (17) in strictly increasing complementary positive integer sequences. -/\nstructure KimberlingMosesBoundarySolution (u v : Int) (k : Nat) (c : Int) (a b : Nat → Nat) : Prop where\n  a_positive : ∀ n, 0 < a n\n  b_positive : ∀ n, 0 < b n\n  a_increasing : ∀ ⦃i j : Nat⦄, i < j → a i < a j\n  b_increasing : ∀ ⦃i j : Nat⦄, i < j → b i < b j\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → (∃ i, a i = x) ∨ (∃ j, b j = x)\n  first_b : b 0 = 1\n  equation : ∀ n, (a n : Int) = u * (b n : Int) + v * (b (n + k) : Int) + c\n\n/-- The explicit offset used in Table 6, §6, p. 17. -/\ndef kimberlingMosesTableOffset (u v : Int) (k : Nat) : Int :=\n  2 - u - v + (k : Int) - v * (k : Int)\n\ndef kimberlingMosesDeviation (u v : Int) (a : Nat → Nat) (n : Nat) : Int :=\n  (a n : Int) - (u + v + 1) * (n : Int)\n\n/-- The two-sided unboundedness prediction following Table 6, in the parameter range of (17). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (u v : Int) (k : Nat), 1 ≤ u → u ≤ v → 1 ≤ k → kimberlingMosesTableOffset u v k ≠ 0 →\n    ∀ (a b : Nat → Nat), KimberlingMosesBoundarySolution u v k (kimberlingMosesTableOffset u v k) a b →\n      (∀ L : Int, ∃ n : Nat, kimberlingMosesDeviation u v a n < L) ∧\n      (∀ U : Int, ∃ n : Nat, U < kimberlingMosesDeviation u v a n)\n",
+    "state": "preparing",
+    "target_digest": "f9c0474788071178e47a3b06e83711747f1cbabeab07a15f44f2619e11bfc010"
+  },
+  "target_id": "proposition"
+}
