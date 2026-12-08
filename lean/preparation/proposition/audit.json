@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coverage quantifier begins at 1. The separate first_b field puts 1 into b.",
+      "clause": "complementarity",
+      "conclusion": "Every positive integer has exactly one position in the pair of sequences.",
+      "definitions": "The ranges of strictly increasing a and b partition the positive integers.",
+      "dependencies": "The frozen proposition imports Mathlib.Data.Int.Basic. The independently checked fixed TrureTuring results concern uniqueness or a multiplicative-subscript recurrence. The ten finite runs reproduce Table 6.",
+      "hypotheses": "Nat indexes the infinite sequences starting at zero. Positivity excludes zero from both ranges.",
+      "nonvacuity": "At the printed offset, a_n−b_(n+k) = 1+u(b_n−1)+(v−1)(b_(n+k)−(k+1)) ≥ 1. Start with b_0,…,b_k = 1,…,k+1. Compute each a_n by the equation and append the least integer above b_(n+k) outside the computed a-prefix as b_(n+k+1). Each a_n lies beyond the known b-prefix and increases because the coefficients are positive. Every positive integer skipped by b was already placed in a. The infinite sequences give a complementary solution for each admissible triple.",
+      "quantifiers": "Every term of both sequences and every positive integer are covered by the structure fields.",
+      "scope_and_credit": "Kimberling and Moses, Journal of Integer Sequences 24 (2021), Article 21.3.3, §1, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest shift k=1 already uses b_1 at n=0. Both b-indices remain in Nat at every n.",
+      "clause": "equation",
+      "conclusion": "a_n takes the stated affine value even at n=0.",
+      "definitions": "The recurrence uses the b-indices n and n+k and integer arithmetic for the coefficients and offset.",
+      "dependencies": "The frozen proposition imports Mathlib.Data.Int.Basic. The independently checked fixed TrureTuring results concern uniqueness or a multiplicative-subscript recurrence. The ten finite runs reproduce Table 6.",
+      "hypotheses": "The solution is a complementary pair with b_0=1.",
+      "nonvacuity": "At the printed offset, a_n−b_(n+k) = 1+u(b_n−1)+(v−1)(b_(n+k)−(k+1)) ≥ 1. Start with b_0,…,b_k = 1,…,k+1. Compute each a_n by the equation and append the least integer above b_(n+k) outside the computed a-prefix as b_(n+k+1). Each a_n lies beyond the known b-prefix and increases because the coefficients are positive. Every positive integer skipped by b was already placed in a. The infinite sequences give a complementary solution for each admissible triple.",
+      "quantifiers": "The equality holds for every n in Nat.",
+      "scope_and_credit": "Kimberling and Moses, Journal of Integer Sequences 24 (2021), Article 21.3.3, §6, p. 15, (17).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With 1≤u≤v, the formula equals −(u−1)−(v−1)(k+1). Its zero case u=v=1 is excluded. The first row uses −2.",
+      "clause": "printed-offset",
+      "conclusion": "The selected offset is substituted into the solution predicate.",
+      "definitions": "The fixed integer offset is the formula printed immediately before Table 6.",
+      "dependencies": "The frozen proposition imports Mathlib.Data.Int.Basic. The independently checked fixed TrureTuring results concern uniqueness or a multiplicative-subscript recurrence. The ten finite runs reproduce Table 6.",
+      "hypotheses": "The target requires 1≤u≤v, k≥1 and the selected offset nonzero.",
+      "nonvacuity": "At the printed offset, a_n−b_(n+k) = 1+u(b_n−1)+(v−1)(b_(n+k)−(k+1)) ≥ 1. Start with b_0,…,b_k = 1,…,k+1. Compute each a_n by the equation and append the least integer above b_(n+k) outside the computed a-prefix as b_(n+k+1). Each a_n lies beyond the known b-prefix and increases because the coefficients are positive. Every positive integer skipped by b was already placed in a. The infinite sequences give a complementary solution for each admissible triple.",
+      "quantifiers": "The formula selects one offset for each admissible u,v,k.",
+      "scope_and_credit": "Kimberling and Moses, Journal of Integer Sequences 24 (2021), Article 21.3.3, §6, p. 17, paragraph before Table 6. The displayed formula is used as printed. Existence at (1,2,1,−5) follows by translating both tails of the solution at −1 by two and prepending a_0=2 and b_0=1. Thus the first row's −2 is above an admissible offset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal coefficients v=u≥2 are included. The two reversed table rows lie outside the declared domain.",
+      "clause": "ordered-domain",
+      "conclusion": "The deviation assertion holds for each fixed triple in this domain.",
+      "definitions": "Integer coefficients are ordered and the positive shift is represented by a natural number.",
+      "dependencies": "The frozen proposition imports Mathlib.Data.Int.Basic. The independently checked fixed TrureTuring results concern uniqueness or a multiplicative-subscript recurrence. The ten finite runs reproduce Table 6.",
+      "hypotheses": "1≤u≤v, 1≤k, and c≠0 at the printed offset.",
+      "nonvacuity": "At the printed offset, a_n−b_(n+k) = 1+u(b_n−1)+(v−1)(b_(n+k)−(k+1)) ≥ 1. Start with b_0,…,b_k = 1,…,k+1. Compute each a_n by the equation and append the least integer above b_(n+k) outside the computed a-prefix as b_(n+k+1). Each a_n lies beyond the known b-prefix and increases because the coefficients are positive. Every positive integer skipped by b was already placed in a. The infinite sequences give a complementary solution for each admissible triple.",
+      "quantifiers": "The target takes every admissible triple and every solution at its printed nonzero offset.",
+      "scope_and_credit": "The target formalizes the fixed-parameter extrapolation in the ordered domain declared for (17). The Table 5 discussion tracks extrema as the upper index grows at fixed parameters. Table 6 also contains (2,1,1) and (2,1,3), outside that declared domain. A reading confined to the ten displayed triples would include both reversed rows and cover just eight ordered cases. The source does not explicitly quantify its final sentence, and the frozen assumptions make the adopted reading explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the deviation equals a_0. Integer subtraction preserves negative values.",
+      "clause": "deviation",
+      "conclusion": "Finite extrema and asymptotic bounds refer to this same signed deviation.",
+      "definitions": "Subtract the linear reference slope u+v+1 times n from a_n in Int.",
+      "dependencies": "The frozen proposition imports Mathlib.Data.Int.Basic. The independently checked fixed TrureTuring results concern uniqueness or a multiplicative-subscript recurrence. The ten finite runs reproduce Table 6.",
+      "hypotheses": "Use the a-sequence of the complementary solution.",
+      "nonvacuity": "At the printed offset, a_n−b_(n+k) = 1+u(b_n−1)+(v−1)(b_(n+k)−(k+1)) ≥ 1. Start with b_0,…,b_k = 1,…,k+1. Compute each a_n by the equation and append the least integer above b_(n+k) outside the computed a-prefix as b_(n+k+1). Each a_n lies beyond the known b-prefix and increases because the coefficients are positive. Every positive integer skipped by b was already placed in a. The infinite sequences give a complementary solution for each admissible triple.",
+      "quantifiers": "This integer is defined for each n≥0 at the fixed triple.",
+      "scope_and_credit": "Kimberling and Moses, Journal of Integer Sequences 24 (2021), Article 21.3.3, §6, pp. 15–17, deviation in Tables 5 and 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each finite prefix has finite extrema. Strict monotonicity gives a uniform lower estimate d_n≥1−n on any fixed finite window.",
+      "clause": "both-directions",
+      "conclusion": "The conjunction encodes both unboundedness directions.",
+      "definitions": "Unbounded below means crossing each L strictly downward. Unbounded above means crossing each U strictly upward.",
+      "dependencies": "The frozen proposition imports Mathlib.Data.Int.Basic. The independently checked fixed TrureTuring results concern uniqueness or a multiplicative-subscript recurrence. The ten finite runs reproduce Table 6.",
+      "hypotheses": "The triple and the solution remain fixed when the test bounds and indices vary.",
+      "nonvacuity": "At the printed offset, a_n−b_(n+k) = 1+u(b_n−1)+(v−1)(b_(n+k)−(k+1)) ≥ 1. Start with b_0,…,b_k = 1,…,k+1. Compute each a_n by the equation and append the least integer above b_(n+k) outside the computed a-prefix as b_(n+k+1). Each a_n lies beyond the known b-prefix and increases because the coefficients are positive. Every positive integer skipped by b was already placed in a. The infinite sequences give a complementary solution for each admissible triple.",
+      "quantifiers": "For every integer lower test bound and every integer upper test bound there are witnesses in Nat. The indices may differ.",
+      "scope_and_credit": "Kimberling and Moses, Journal of Integer Sequences 24 (2021), Article 21.3.3, §6, p. 17, the conjectural sentence immediately following Table 6. Both asymptotic directions remain open in the checked evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1df9e7d882b9a1160eec6df1c16ef3ff3e4d752685455d0400ba704bf85b5f3f",
+  "repository": "lean4human/L4H-20261208-210000-E8F9-KimberlingMosesTable6BoundaryDeviations",
+  "reviewer_operation": "site-review-pJpHMMSK45EARQjCf6stlhgtmTY1J90eQ936kCp1zm0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original p. 2 definition, p. 15 equation (17) and ordered parameter range, p. 16 fixed-parameter extrapolation, and p. 17 formula, data, and final prediction determine the adopted reading. The two translations and actual frozen proposition preserve that reading. The target formalizes the fixed-parameter extrapolation in the ordered domain declared for (17). The Table 5 discussion tracks extrema as the upper index grows at fixed parameters. Table 6 also contains (2,1,1) and (2,1,3), outside that declared domain. A reading confined to the ten displayed triples would include both reversed rows and cover just eight ordered cases. The source does not explicitly quantify its final sentence, and the frozen assumptions make the adopted reading explicit. The finite Table 6 experiments, independently reproduced for all ten rows, support attribution of the prediction to both authors. The Conjecture 20 refutation is credited separately.",
+  "source_digest": "e208708df5e00978b4e90a3a40c5d756b17a242cccb136fc3f71d40bbc72a267",
+  "target_id": "proposition"
+}
