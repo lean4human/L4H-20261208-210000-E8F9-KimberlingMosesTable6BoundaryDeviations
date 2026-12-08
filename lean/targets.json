@@ -24,6 +24,30 @@
           "value": "对每组固定的系数和下标偏移，本题考察互补递推生成的数列相对于预测的线性增长，能否在正、负两个方向产生任意大的偏差。"
         }
       },
+      "review": {
+        "boundary_cases": "The formula gives c=0 exactly at u=v=1 in the ordered domain. Table 5 treats that case separately. Both equal nonunit coefficients and k=1 are included.",
+        "correspondence": {
+          "conclusion": "For each fixed triple and its solution, the deviations cross every integer lower bound downwards and every integer upper bound upwards.",
+          "correspondence": "The bilingual submission and frozen Lean agree on the domain, fixed offset, recurrence, indexing, sign, and both strict bound crossings.",
+          "definitions": "The structure encodes the strictly increasing positive complementary solutions of §1 and (17). The two definitions encode the printed offset and signed deviations.",
+          "hypotheses": "Integer coefficients with 1≤u≤v, a positive index shift k, the printed nonzero offset, a partition of the positive integers, b_0=1, and the recurrence at every index.",
+          "reviewer": "site-review-pJpHMMSK45EARQjCf6stlhgtmTY1J90eQ936kCp1zm0",
+          "scope": "The target formalizes the fixed-parameter extrapolation in the ordered domain declared for (17). The Table 5 discussion tracks extrema as the upper index grows at fixed parameters. Table 6 also contains (2,1,1) and (2,1,3), outside that declared domain. A reading confined to the ten displayed triples would include both reversed rows and cover just eight ordered cases. The source does not explicitly quantify its final sentence, and the frozen assumptions make the adopted reading explicit.",
+          "source_statement": "Kimberling and Moses, Journal of Integer Sequences 24 (2021), Article 21.3.3, §6, p. 17, the formula before Table 6 and the unboundedness prediction just after it."
+        },
+        "dependencies": "The frozen proposition imports Mathlib.Data.Int.Basic. The independently checked fixed TrureTuring results concern uniqueness or a multiplicative-subscript recurrence. The ten finite runs reproduce Table 6.",
+        "domains": "The shift and zero-based indices are in Nat. The two coefficients, offset, deviations and bounds are interpreted in Int. The sequence values are strictly positive naturals.",
+        "evidence": {
+          "audit_sha256": "30cc203a3ca22e22ee09e6f4573c8a9e40c7139a3ee72b352d55ff0e0ad64c7d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1df9e7d882b9a1160eec6df1c16ef3ff3e4d752685455d0400ba704bf85b5f3f"
+        },
+        "nonvacuity": "At the printed offset, a_n−b_(n+k) = 1+u(b_n−1)+(v−1)(b_(n+k)−(k+1)) ≥ 1. Start with b_0,…,b_k = 1,…,k+1. Compute each a_n by the equation and append the least integer above b_(n+k) outside the computed a-prefix as b_(n+k+1). Each a_n lies beyond the known b-prefix and increases because the coefficients are positive. Every positive integer skipped by b was already placed in a. The infinite sequences give a complementary solution for each admissible triple.",
+        "preparer": "site-publication-56beb948558fc7a883196ce353f4bd758afedc52",
+        "reviewer": "site-review-pJpHMMSK45EARQjCf6stlhgtmTY1J90eQ936kCp1zm0",
+        "source_sha256": "e208708df5e00978b4e90a3a40c5d756b17a242cccb136fc3f71d40bbc72a267",
+        "target_digest": "f9c0474788071178e47a3b06e83711747f1cbabeab07a15f44f2619e11bfc010"
+      },
       "source": {
         "authors": [
           "Clark Kimberling",
@@ -35,7 +59,7 @@
         "revision": "56beb948558fc7a883196ce353f4bd758afedc52",
         "sha256": "e208708df5e00978b4e90a3a40c5d756b17a242cccb136fc3f71d40bbc72a267"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f9c0474788071178e47a3b06e83711747f1cbabeab07a15f44f2619e11bfc010"
     }
   }
